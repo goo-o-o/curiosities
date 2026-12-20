@@ -153,6 +153,52 @@ public class CuriositiesRecipeProvider extends RecipeProvider implements ICondit
                 .define('G', Items.MAGMA_BLOCK)
         );
 
+        unlockedBy(Items.LEATHER_BOOTS, ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CuriositiesItems.VECTOR_STABILIZER.value())
+                .pattern("D D")
+                .pattern("CAC")
+                .pattern("BBB")
+                .define('A', Items.LEATHER_BOOTS)
+                .define('B', Items.RAIL)
+                .define('C', Items.DIAMOND)
+                .define('D', Items.GOLD_BLOCK)
+        );
+
+        unlockedBy(Items.CHAINMAIL_BOOTS, ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CuriositiesItems.PLATED_STEELCAPS.value())
+                .pattern("D D")
+                .pattern("CAC")
+                .pattern("BBB")
+                .define('A', Items.CHAINMAIL_BOOTS)
+                .define('B', Items.IRON_BLOCK)
+                .define('C', Items.RED_WOOL)
+                .define('D', Items.IRON_BARS)
+        );
+
+        unlockedBy(CuriositiesItems.FLAME_WALKERS.value(), ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CuriositiesItems.FLAME_THREADERS.value())
+                .pattern("   ")
+                .pattern("BAB")
+                .pattern("CCC")
+                .define('A', CuriositiesItems.FLAME_WALKERS.value())
+                .define('B', Items.LAVA_BUCKET)
+                .define('C', Items.MAGMA_BLOCK)
+        );
+
+        unlockedBy(CuriositiesItems.FLAME_THREADERS.value(), ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CuriositiesItems.FLAME_STOMPERS.value())
+                .pattern("   ")
+                .pattern("BAB")
+                .pattern("CCC")
+                .define('A', CuriositiesItems.FLAME_THREADERS.value())
+                .define('B', Items.ANCIENT_DEBRIS)
+                .define('C', Items.MAGMA_BLOCK)
+        );
+
+        unlockedBy(Items.BREEZE_ROD, ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CuriositiesItems.INNER_TUBE.value())
+                .pattern(" B ")
+                .pattern("BAB")
+                .pattern(" B ")
+                .define('A', Items.BREEZE_ROD)
+                .define('B', CuriositiesItems.INNER_TUBE.value())
+        );
+
         /*
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CuriositiesItems.SOME_ITEM.get())
                 .requires(Items.AMETHYST_SHARD)

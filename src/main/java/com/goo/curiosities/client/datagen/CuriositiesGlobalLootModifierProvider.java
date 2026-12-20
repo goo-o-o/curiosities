@@ -4,10 +4,12 @@ import com.goo.curiosities.common.registry.CuriositiesItems;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import net.neoforged.neoforge.common.loot.LootTableIdCondition;
@@ -37,11 +39,28 @@ public class CuriositiesGlobalLootModifierProvider extends GlobalLootModifierPro
         }
     }
 
+    @SafeVarargs
+    private static void multipleEntries(Holder<Item> item, float chance, ResourceKey<LootTable>... lootTables) {
+        for (ResourceKey<LootTable> lootTable : lootTables) {
+            LOOT_ENTRIES.add(new LootEntry(lootTable.location(), item, chance));
+        }
+    }
+
     public static void bootstrap() {
         LOOT_ENTRIES.clear();
 
         // Chest & World Loot
-        LOOT_ENTRIES.add(new LootEntry(BuiltInLootTables.END_CITY_TREASURE.location(), CuriositiesItems.OMNIDIRECTIONAL_MOVEMENT_GEAR, 0.25F));
+        LOOT_ENTRIES.add(new LootEntry(BuiltInLootTables.END_CITY_TREASURE.location(), CuriositiesItems.OMNIDIRECTIONAL_MOVEMENT_GEAR, 0.15F));
+        LOOT_ENTRIES.add(new LootEntry(BuiltInLootTables.END_CITY_TREASURE.location(), CuriositiesItems.SEISMIC_STOMPERS, 0.15F));
+        LOOT_ENTRIES.add(new LootEntry(BuiltInLootTables.ANCIENT_CITY.location(), CuriositiesItems.SLIPSTREAM_TRACERS, 0.15F));
+        LOOT_ENTRIES.add(new LootEntry(BuiltInLootTables.ANCIENT_CITY.location(), CuriositiesItems.DESYNCHRONIZER, 0.15F));
+        LOOT_ENTRIES.add(new LootEntry(BuiltInLootTables.NETHER_BRIDGE.location(), CuriositiesItems.FLAME_WALKERS, 0.15F));
+
+        multipleEntries(CuriositiesItems.SALAMANDERS_STRIDERS, 0.15F, BuiltInLootTables.BASTION_BRIDGE, BuiltInLootTables.BASTION_TREASURE, BuiltInLootTables.BASTION_HOGLIN_STABLE, BuiltInLootTables.BASTION_OTHER);
+        multipleEntries(CuriositiesItems.AMPHIBIAN_BOOTS, 0.15F, BuiltInLootTables.OCEAN_RUIN_COLD_ARCHAEOLOGY, BuiltInLootTables.OCEAN_RUIN_WARM_ARCHAEOLOGY);
+
+        LOOT_ENTRIES.add(new LootEntry(BuiltInLootTables.TRIAL_CHAMBERS_REWARD_RARE.location(), CuriositiesItems.WAY_OF_THE_WIND, 0.15F));
+        LOOT_ENTRIES.add(new LootEntry(BuiltInLootTables.ABANDONED_MINESHAFT.location(), CuriositiesItems.KINETIC_COMPENSATOR, 0.15F));
         LOOT_ENTRIES.add(new LootEntry(BuiltInLootTables.SHIPWRECK_TREASURE.location(), CuriositiesItems.ABYSSAL_NECKLACE, 0.25F));
         LOOT_ENTRIES.add(new LootEntry(BuiltInLootTables.FISHING_TREASURE.location(), CuriositiesItems.AMPHIBIAN_BOOTS, 0.05F));
         LOOT_ENTRIES.add(new LootEntry(BuiltInLootTables.SIMPLE_DUNGEON.location(), CuriositiesItems.PHANTOM_FINGER, 0.05F));

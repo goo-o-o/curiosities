@@ -160,14 +160,14 @@ public class CuriositiesItems {
                                     .cooldown(120)
                                     .pop().build())));
 
-    public static final Holder<Item> CORRUPTED_DIAMOND = ITEMS.register("corrupted_diamond",
-            () -> new Desynchronizer(new Item.Properties()
-                    .component(CuriositiesDataComponents.ITEM_DESCRIPTIONS,
-                            ItemDescriptions.forItem("corrupted_diamond")
-                                    .add(DescriptionType.ACTIVE)
-                                    .lines(1)
-                                    .cooldown(120)
-                                    .pop().build())));
+//    public static final Holder<Item> CORRUPTED_DIAMOND = ITEMS.register("corrupted_diamond",
+//            () -> new Desynchronizer(new Item.Properties()
+//                    .component(CuriositiesDataComponents.ITEM_DESCRIPTIONS,
+//                            ItemDescriptions.forItem("corrupted_diamond")
+//                                    .add(DescriptionType.ACTIVE)
+//                                    .lines(1)
+//                                    .cooldown(120)
+//                                    .pop().build())));
 
     public static final Holder<Item> INNER_TUBE = ITEMS.register("inner_tube",
             () -> new InnerTube(new Item.Properties()
